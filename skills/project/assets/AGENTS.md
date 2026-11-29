@@ -1,6 +1,6 @@
 # <项目名>：Agent 怎么在这里干活
 
-**先读 `docs/background/`（需求背景原文）和 `docs/decisions.md`（定过的事），再看代码。** 架构总结在 `docs/architecture.md`（有才读）。
+**先读 `docs/background/`（从 `00-给谁用.md` 读起，再看各次需求原文）和 `docs/decisions.md`（定过的事），再看代码。** 架构总结在 `docs/architecture.md`（有才读）。
 
 ## 命令
 
@@ -19,7 +19,8 @@
 
 ## 需求和决策要存档
 
-- **来了新需求（新功能、改已有行为、改范围）**：动手前先把用户原话存成 `docs/background/YYYY-MM-DD-短标题.md`；对已有需求的补充，追加到那份文件的「后续补充」。原文不改写。
+- **来了新需求（新功能、改已有行为、改范围）**：动手前先把用户原话存成 `docs/background/YYYY-MM-DD-短标题.md`；对已有需求的补充，追加到那份文件的「后续补充」。原文只纠正错别字，不改写。
+- **用户说到新的使用人群、新场景，或确认 / 否定了一条推断**：把 `docs/background/00-给谁用.md` 原地改成现在的情况，注明出处。
 - **用户拍板了**：在 `docs/decisions.md` 追加一行（定了什么、为什么、没选什么）。你按默认先做了、用户还没点头的，状态写「待确认」。推翻旧决定也是追加，旧行标「已被取代」。
 - **阶段做完、结构有变化**：把 `docs/architecture.md` 改成现状，一页以内，不写过程。
 - 修 bug、改文案这类小改不建文件，写在提交说明里。计划、讨论、验收过程不存进 docs。
@@ -32,6 +33,7 @@
 ## 东西放哪
 
 ```text
+给谁用              docs/background/00-给谁用.md
 需求背景原文        docs/background/
 决策记录            docs/decisions.md
 架构总结            docs/architecture.md

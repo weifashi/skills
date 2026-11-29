@@ -52,7 +52,7 @@ codex plugin marketplace upgrade      # Codex
 项目/
 ├─ AGENTS.md              AI 规则（CLAUDE.md 只写一行 @AGENTS.md）
 └─ docs/
-   ├─ background/         需求背景原文，一次需求一个文件
+   ├─ background/         00-给谁用.md（整个项目一份）+ 需求背景原文（一次需求一个文件）
    ├─ decisions.md        决策记录，一行一条
    ├─ architecture.md     架构的最终总结（用到才建）
    ├─ mockups/            原型、改动汇报（用到才建）
