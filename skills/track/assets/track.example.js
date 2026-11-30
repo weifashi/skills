@@ -109,6 +109,15 @@
     push('cta_click', { cta: a.dataset.cta, place: a.closest('[data-sec]')?.dataset.sec || 'other' }); flush();
   });
 
+  // 连续猛点：同一个位置 1 秒内点了 3 次以上，多半是点了没反应或看不懂。只记元素的命名或类型，不记上面的文字
+  let rageEl = null, rageAt = [];
+  document.addEventListener('click', (e) => {
+    const t = e.target.closest('[data-name],[data-cta],button,a,[role="button"],input,select') || e.target, now = Date.now();
+    if (t !== rageEl) { rageEl = t; rageAt = []; }
+    rageAt = rageAt.filter((x) => now - x < 1000); rageAt.push(now);
+    if (rageAt.length === 3) push('rage_click', { target: t.dataset?.name || t.dataset?.cta || t.tagName.toLowerCase(), place: t.closest('[data-sec]')?.dataset.sec || 'other' });
+  }, true);
+
   // 展开的常见问题
   document.querySelectorAll('details[data-faq]').forEach((d) => d.addEventListener('toggle', () => { if (d.open) push('faq_open', { faq: d.dataset.faq }); }));
 
