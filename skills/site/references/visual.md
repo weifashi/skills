@@ -26,6 +26,16 @@ codex exec --skip-git-repo-check -m <可用模型> -s workspace-write \
 
 ## 产品动图（核心）
 
+**首屏演示要短**：
+
+- 多段轮播一圈控制在 30 秒左右；每段放到看到结果就切，慢的步骤加速或剪掉。显得费事的步骤（进菜单、填表）直接剪，只留结果。
+- 每段的标签写访客心里会问的问题（「开店麻烦吗？」），段里的标题直接回答；不写「店主在开店」这种描述。
+- 完整教程收进一个「看完整用法」按钮，不放在首屏自动播。
+
+**同一组动图用同一个视口录**：先定页面上展示框的比例，同一组（首屏各段、轮播各页）全按这个视口录，封面和各段大小一致；宽表格类界面（收银、后台）用 1280×800 这类宽一点的视口才自然。
+
+**每次结果不同的功能（AI 回答、识别结果）**：录制时把发往模型的请求拦下，回放事先存好的一次真实回答。这样各语言、每次重录都一样，也不花调用费。
+
 **用动画 WebP，不用 GIF、不用视频**：GIF 只有 256 色、字发糊、体积大；视频会被浏览器自动播放策略拦（低电量模式、App 内置浏览器）。
 
 录制：Chrome 屏幕广播（CDP `Page.startScreencast`）逐帧带时间戳，比反复截图流畅得多：
@@ -77,5 +87,14 @@ html[lang=tr] body,html[lang=en] body{font-family:-apple-system,BlinkMacSystemFo
 main>section{overflow-x:clip}                    /* 装饰光晕撑出 320px 宽 */
 html{scrollbar-color:rgba(244,237,227,.22) var(--bg);scrollbar-width:thin;color-scheme:dark}
 ```
+
+```css
+/* 中日文标题只在标点和词组处换行，末行不剩一两个字；标题不用省略号截断 */
+:is(html[lang^=zh],html[lang=ja]) :is(h1,h2,h3){word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
+h1,h2,h3{text-overflow:clip;white-space:normal}
+```
+
+- 翻译不逐字照搬：每种语言按自己的语感写，换行位置写进文案（必要时用 `<br>` 或不换行空格）。
+- **排版纪律**：首屏最多 4 种字号、1 种强调色；全站字重 2–3 种。「字体种类、颜色、大小太多」会被直接否掉。
 
 JS 里别用 `const top = …` —— 与 `window.top` 冲突，整个脚本不执行。

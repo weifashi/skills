@@ -186,6 +186,9 @@ pre.ascii{background:#f8fafc;border:1px solid var(--line);border-radius:6px;padd
    按元素右边缘扫是扫不到它的,它是文本节点,没有元素可报 */
 .wrap{overflow-wrap:break-word}
 code{overflow-wrap:anywhere}
+/* ===== 横滑提示:只在手机宽度显示,放在会横向滚动的内容上方 ===== */
+.swipe{display:none;font-size:13px;color:var(--mut);text-align:center;margin:6px 0}
+@media(max-width:640px){.swipe{display:block}}
 .foot{text-align:center;color:var(--mut2);font-size:13px;padding:24px 0}
 @media(max-width:640px){.wrap{padding:0 10px}.phone{width:100%}}
 /* font-scale-2 */</style>

@@ -10,7 +10,9 @@ for (const p of ['playwright', path.join(process.env.HOME || '', '.npm-global/li
 if (!chromium) { console.error('找不到 playwright：npm i -g playwright'); process.exit(2); }
 
 const cfg = JSON.parse(fs.readFileSync(process.argv[2] || 'qa.config.json', 'utf8'));
-const widths = cfg.widths || [320, 390, 768, 1440];
+const widths = cfg.widths || [320, 390, 768, 1280, 1440, 1920];
+// 占位文字：方括号里的待填项、TODO、lorem；页面上用到方括号的可设 "placeholders": false 关掉
+const PLACEHOLDER = /\[(?!\d+\])[^\]\n]{1,40}\]|\bTODO\b|\bTBD\b|lorem ipsum/i;
 const fails = [];
 const fail = (where, msg) => fails.push(`${where}: ${msg}`);
 
@@ -46,7 +48,22 @@ const fail = (where, msg) => fails.push(`${where}: ${msg}`);
         const hit = cfg.banned.filter(w => text.includes(w));
         if (hit.length) fail(where, '出现禁用词：' + hit.join('、'));
       }
-      if (cfg.cta && await page.locator(`a[href="${cfg.cta}"]`).count() < 1) fail(where, '找不到主按钮链接 ' + cfg.cta);
+      if (cfg.placeholders !== false) {
+        const m = (await page.evaluate(() => document.body.innerText)).match(PLACEHOLDER);
+        if (m) fail(where, '出现占位文字：' + m[0]);
+      }
+      // 主按钮：地址以 cta 开头即可（允许带语言等参数）；页面配了 ctaParam 时，至少一个主按钮链接要带上它
+      if (cfg.cta) {
+        const hrefs = await page.locator(`a[href^="${cfg.cta}"]`).evaluateAll(as => as.map(a => a.getAttribute('href')));
+        if (!hrefs.length) fail(where, '找不到主按钮链接 ' + cfg.cta);
+        else if (pg.ctaParam && !hrefs.some(h => h.includes(pg.ctaParam))) fail(where, `主按钮没带 ${pg.ctaParam}（注册页会按浏览器语言显示）`);
+      }
+      // 公司名、法律页链接要写在页面源码里，不靠脚本插入（审核和爬虫看的是源码）
+      if (cfg.mustInSource?.length && width === widths[0]) {
+        const raw = await (await page.request.get(cfg.base + pg.path)).text();
+        const miss = cfg.mustInSource.filter(w => !raw.includes(w));
+        if (miss.length) fail(where, '页面源码里没有：' + miss.join('、') + '（是不是脚本运行后才加的）');
+      }
       for (const [sel, n] of Object.entries(cfg.counts || {})) {
         const got = await page.locator(sel).count();
         if (got !== n) fail(where, `${sel} 数量 ${got}，应为 ${n}`);

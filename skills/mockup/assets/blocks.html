@@ -255,6 +255,18 @@ font-family:var(--mono);font-size:14px;line-height:1.6;color:#334155;overflow-x:
 .asks .q .a{font-size:22px;font-weight:700;color:#15803d;line-height:1.3;margin:4px 0}
 .asks .q .w{font-size:14px;color:var(--ink2)}
 .asks .q .o{font-size:13px;color:var(--mut);margin-top:6px}
+/* ===== R 状态清单:一批事项做到哪了 ===== */
+.chk{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:12px 0}
+.chk .g{border:1px solid var(--line);border-radius:8px;background:#fff;padding:10px 14px;min-width:0}
+.chk .g h4{margin:0 0 6px;font-size:15px;display:flex;justify-content:space-between;gap:8px}
+.chk .g h4 small{font:400 13px var(--mono);color:var(--mut)}
+.chk .r{display:grid;grid-template-columns:1.4em minmax(0,1fr) auto;gap:6px;font-size:14px;padding:3px 0;border-top:1px dashed var(--line)}
+.chk .r .s{font-weight:700;text-align:center}
+.chk .r.ok .s{color:var(--green)} .chk .r.half .s{color:var(--amber)} .chk .r.no .s{color:var(--red)} .chk .r.q .s{color:var(--mut2)}
+.chk .r .who{font-size:12px;color:var(--mut)}
+/* ===== 横滑提示:只在手机宽度显示,放在会横向滚动的内容上方 ===== */
+.swipe{display:none;font-size:13px;color:var(--mut);text-align:center;margin:6px 0}
+@media(max-width:640px){.swipe{display:block}}
 /* ===== Q 折叠细节 ===== */
 details.more{border:1px dashed var(--line2);border-radius:6px;padding:8px 12px;margin:12px 0;background:#fafafa}
 details.more>summary{cursor:pointer;font-size:14px;color:var(--mut)}
@@ -272,7 +284,7 @@ details.more[open]>summary{margin-bottom:8px}
   <a href="#o">0 一页看懂</a><a href="#a">A 后台外壳</a><a href="#b">B 列表页</a><a href="#c">C 小票</a><a href="#d">D 时间线</a>
   <a href="#e">E 矩阵表</a><a href="#f">F 双栏对照</a><a href="#g">G 要点卡</a><a href="#h">H 差异清单</a>
   <a href="#i">I 新旧标注</a><a href="#j">J 规则卡</a><a href="#k">K ASCII</a><a href="#l">L mermaid</a>
-  <a href="#m">M 数字条</a><a href="#n">N 步骤条</a><a href="#p">P 待拍板</a><a href="#q">Q 折叠细节</a><a href="#x">X 基础件</a>
+  <a href="#m">M 数字条</a><a href="#n">N 步骤条</a><a href="#p">P 待拍板</a><a href="#r">R 状态清单</a><a href="#q">Q 折叠细节</a><a href="#x">X 基础件</a>
 </div></div>
 
 <div class="wrap">
@@ -502,6 +514,23 @@ order_pay
     <div class="q"><div class="t">确认框用哪个方案</div><div class="a">方案 A</div><div class="w">少点一下,老板自己操作够用</div><div class="o">另一个:方案 B(要先勾选)</div></div>
     <div class="q"><div class="t">30 天怎么算</div><div class="a">按下单时刻起 30×24 小时</div><div class="w">和后台现有的时间算法一致</div><div class="o">另一个:算到第 30 天 23:59</div></div>
     <div class="q"><div class="t">退多少</div><div class="a">整单全退</div><div class="w">这次不做部分退款</div></div>
+  </div>
+</div>
+
+<div class="st" id="r">
+  <h3 class="st-h"><span class="n">R</span>状态清单<small>.chk</small></h3>
+  <div class="use">用于:一批事项做到哪了(上线清单、上架材料)。分组,组名旁写计数;每项一个状态:✓ 做完(.ok)· ◐ 做了一半(.half)· ✕ 没做(.no)· ? 不清楚(.q);右边写卡在谁。</div>
+  <div class="chk">
+    <div class="g"><h4>法律页<small>2 / 3</small></h4>
+      <div class="r ok"><span class="s">✓</span><span>隐私政策</span><span class="who"></span></div>
+      <div class="r ok"><span class="s">✓</span><span>服务条款</span><span class="who"></span></div>
+      <div class="r no"><span class="s">✕</span><span>退款政策</span><span class="who">等法务</span></div>
+    </div>
+    <div class="g"><h4>商店材料<small>1 / 3</small></h4>
+      <div class="r ok"><span class="s">✓</span><span>图标</span><span class="who"></span></div>
+      <div class="r half"><span class="s">◐</span><span>截图(缺平板)</span><span class="who">我们</span></div>
+      <div class="r q"><span class="s">?</span><span>审核账号</span><span class="who">待确认</span></div>
+    </div>
   </div>
 </div>
 
